@@ -2,6 +2,7 @@ import { Moon } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { calcularNoites } from "@/lib/reserva-pricing";
+import { dateKey } from "@/lib/calendar-grid";
 
 interface StepDatasProps {
   dataEntrada: string;
@@ -17,7 +18,12 @@ export function StepDatas({
   onChangeSaida,
 }: StepDatasProps) {
   const noites = calcularNoites(dataEntrada, dataSaida);
-  const hoje = new Date().toISOString().slice(0, 10);
+  // Entrada aceita qualquer dia, inclusive passado: a recepção às vezes só
+  // registra no dia seguinte um hóspede que chegou quando não havia ninguém
+  // no sistema.
+  const diaSeguinteEntrada = dataEntrada
+    ? dateKey(new Date(new Date(`${dataEntrada}T12:00:00`).getTime() + 86_400_000))
+    : undefined;
 
   return (
     <div className="space-y-6">
@@ -28,7 +34,6 @@ export function StepDatas({
           </span>
           <Input
             type="date"
-            min={hoje}
             value={dataEntrada}
             onChange={(e) => onChangeEntrada(e.target.value)}
           />
@@ -39,7 +44,7 @@ export function StepDatas({
           </span>
           <Input
             type="date"
-            min={dataEntrada || hoje}
+            min={diaSeguinteEntrada}
             value={dataSaida}
             onChange={(e) => onChangeSaida(e.target.value)}
           />

@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { normalizarBusca } from "@/lib/utils";
 import type {
   Hospede,
   HospedeInsert,
@@ -23,27 +24,43 @@ export interface ListHospedesResult {
 export async function listHospedes(
   params: ListHospedesParams,
 ): Promise<ListHospedesResult> {
-  const supabase = createClient();
   const { search, cidade, status, sortDir = "asc", page, pageSize } = params;
 
-  let query = supabase.from("hospedes").select("*", { count: "exact" });
+  // Cada palavra é buscada separada: o nome inteiro num bloco só não achava
+  // cadastro salvo com espaço duplo ("JOAO  SILVA") nem com as palavras em
+  // outra ordem. "nome_busca" é o nome sem acento e em minúsculas, calculado
+  // no banco, pra "JOÃO" achar "JOAO" e vice-versa.
+  const palavras = (search ?? "")
+    .split(/\s+/)
+    .map((p) => p.replace(/[(),*"\\]/g, ""))
+    .filter(Boolean);
 
-  if (search) {
-    const term = `%${search}%`;
-    query = query.or(
-      `nome.ilike.${term},cpf.ilike.${term},telefone.ilike.${term},empresa.ilike.${term}`,
-    );
-  }
-  if (cidade) query = query.ilike("cidade", `%${cidade}%`);
-  if (status) query = query.eq("status", status);
+  const executar = async (comAcentoIgnorado: boolean) => {
+    const supabase = createClient();
+    let query = supabase.from("hospedes").select("*", { count: "exact" });
 
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize - 1;
+    for (const palavra of palavras) {
+      const nome = comAcentoIgnorado
+        ? `nome_busca.ilike.%${normalizarBusca(palavra)}%`
+        : `nome.ilike.%${palavra}%`;
+      query = query.or(
+        `${nome},cpf.ilike.%${palavra}%,telefone.ilike.%${palavra}%,empresa.ilike.%${palavra}%`,
+      );
+    }
+    if (cidade) query = query.ilike("cidade", `%${cidade}%`);
+    if (status) query = query.eq("status", status);
 
-  const { data, count, error } = await query
-    .order("nome", { ascending: sortDir === "asc" })
-    .range(from, to);
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize - 1;
 
+    return query.order("nome", { ascending: sortDir === "asc" }).range(from, to);
+  };
+
+  let resultado = await executar(palavras.length > 0);
+  // Sem a função nome_busca criada no banco, cai na busca por palavra comum.
+  if (resultado.error && palavras.length > 0) resultado = await executar(false);
+
+  const { data, count, error } = resultado;
   if (error) throw error;
   return { data: data ?? [], count: count ?? 0 };
 }

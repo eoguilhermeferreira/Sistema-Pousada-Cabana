@@ -207,7 +207,7 @@ export function ComprovantePagamento({
 
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Button asChild variant="ghost">
-          <Link href="/admin/caixa">Voltar para o Caixa</Link>
+          <Link prefetch={false} href="/admin/caixa">Voltar para o Caixa</Link>
         </Button>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -225,7 +225,7 @@ export function ComprovantePagamento({
           </Button>
           {reservaId && (
             <Button asChild>
-              <Link href={`/admin/nota-fiscal?reservaId=${reservaId}`}>
+              <Link prefetch={false} href={`/admin/nota-fiscal?reservaId=${reservaId}`}>
                 <FileText className="size-4" />
                 Emitir Nota Fiscal
               </Link>

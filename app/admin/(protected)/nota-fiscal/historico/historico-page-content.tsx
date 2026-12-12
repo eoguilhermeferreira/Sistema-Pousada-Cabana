@@ -129,7 +129,7 @@ export function HistoricoPageContent() {
       valor: () => "",
       render: (n) => (
         <div className="flex items-center justify-end gap-1">
-          <Link
+          <Link prefetch={false}
             href={`/admin/nota-fiscal?notaId=${n.id}`}
             className="flex size-8 items-center justify-center rounded-lg text-gray-text transition-colors duration-200 hover:bg-primary-light hover:text-primary"
             title="Visualizar"
@@ -180,7 +180,7 @@ export function HistoricoPageContent() {
             Consulte, reimprima ou cancele notas já emitidas.
           </p>
         </div>
-        <Link
+        <Link prefetch={false}
           href="/admin/nota-fiscal"
           className="text-sm font-medium text-primary hover:underline"
         >

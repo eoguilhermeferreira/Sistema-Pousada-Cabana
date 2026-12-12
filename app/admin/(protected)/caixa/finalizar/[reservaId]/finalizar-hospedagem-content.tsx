@@ -259,7 +259,7 @@ export function FinalizarHospedagemContent({
   return (
     <div className="space-y-6">
       <div>
-        <Link
+        <Link prefetch={false}
           href="/admin/caixa"
           className="flex items-center gap-1.5 text-sm text-gray-text hover:text-primary-dark"
         >
@@ -279,7 +279,7 @@ export function FinalizarHospedagemContent({
       {!caixa && (
         <div className="rounded-2xl border border-status-ocupado/30 bg-status-ocupado-light px-5 py-4 text-sm font-medium text-status-ocupado">
           Abra o caixa antes de finalizar pagamentos.{" "}
-          <Link href="/admin/caixa" className="underline">
+          <Link prefetch={false} href="/admin/caixa" className="underline">
             Ir para o Caixa
           </Link>
         </div>
@@ -300,7 +300,7 @@ export function FinalizarHospedagemContent({
               <p className="flex items-center gap-1.5 text-sm font-medium text-status-disponivel">
                 <CheckCircle2 className="size-4" />
                 Check-out confirmado.{" "}
-                <Link href="/admin/caixa" className="underline">
+                <Link prefetch={false} href="/admin/caixa" className="underline">
                   Voltar para o Caixa
                 </Link>
               </p>

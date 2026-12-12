@@ -206,7 +206,7 @@ export function ChatbotPageContent() {
             Conversas do WhatsApp recebidas pelo Chatnex e atendimentos assumidos pela recepção.
           </p>
         </div>
-        <Link
+        <Link prefetch={false}
           href="/admin/configuracoes?aba=integracoes"
           className="flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
         >

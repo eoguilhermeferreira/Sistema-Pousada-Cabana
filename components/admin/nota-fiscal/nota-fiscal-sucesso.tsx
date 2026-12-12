@@ -159,7 +159,7 @@ export function NotaFiscalSucesso({
       </div>
 
       {veioDoCheckout && (
-        <Link
+        <Link prefetch={false}
           href="/admin/caixa"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
         >

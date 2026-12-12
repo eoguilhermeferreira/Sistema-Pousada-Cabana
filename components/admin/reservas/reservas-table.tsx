@@ -238,7 +238,7 @@ export function ReservasTable({
                       {formatDateTime(reserva.created_at)}
                     </td>
                     <td className="px-5 py-3">
-                      <Link
+                      <Link prefetch={false}
                         href={`/admin/reservas/${reserva.id}`}
                         className="font-medium text-primary hover:text-primary-dark"
                       >
@@ -293,7 +293,7 @@ export function ReservasTable({
                             <span className="sr-only">Confirmar reserva</span>
                           </button>
                         )}
-                        <Link
+                        <Link prefetch={false}
                           href={`/admin/reservas/${reserva.id}`}
                           className="flex size-8 items-center justify-center rounded-lg text-gray-text transition-colors duration-200 hover:bg-primary-light hover:text-primary"
                           title="Visualizar"

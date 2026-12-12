@@ -91,7 +91,7 @@ export function Sidebar({
           const temPendencia = hrefsComPendencia.has(item.href);
 
           return (
-            <Link
+            <Link prefetch={false}
               key={item.href}
               href={item.href}
               title={iconOnly ? item.label : undefined}

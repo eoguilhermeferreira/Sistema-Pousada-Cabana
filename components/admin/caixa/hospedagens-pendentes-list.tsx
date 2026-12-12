@@ -212,7 +212,7 @@ export function HospedagensPendentesList({
                       asChild
                       variant={valorPendenteTotal > 0 ? "primary" : "outline"}
                     >
-                      <Link
+                      <Link prefetch={false}
                         href={`/admin/caixa/finalizar/${reserva.id}`}
                         onClick={(e) => e.stopPropagation()}
                       >

@@ -180,7 +180,7 @@ export function Topbar({
                       return (
                         <li key={notificacao.id}>
                           {notificacao.href ? (
-                            <Link href={notificacao.href} onClick={() => setNotifOpen(false)}>
+                            <Link prefetch={false} href={notificacao.href} onClick={() => setNotifOpen(false)}>
                               {conteudo}
                             </Link>
                           ) : (
@@ -218,7 +218,7 @@ export function Topbar({
 
           {menuOpen && (
             <div className="absolute right-0 top-full z-30 mt-2 w-56 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gray-light bg-white py-2 shadow-xl">
-              <Link
+              <Link prefetch={false}
                 href="/admin/configuracoes"
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-text transition-colors duration-200 hover:bg-gray-light hover:text-primary-dark"
@@ -226,7 +226,7 @@ export function Topbar({
                 <UserIcon className="size-4" strokeWidth={1.75} />
                 Meu perfil
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/admin/configuracoes"
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-text transition-colors duration-200 hover:bg-gray-light hover:text-primary-dark"

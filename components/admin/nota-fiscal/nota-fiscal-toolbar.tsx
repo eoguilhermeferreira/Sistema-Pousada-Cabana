@@ -126,7 +126,7 @@ export function NotaFiscalToolbar({
       )}
 
       <Button asChild variant="ghost" size="sm" className="ml-auto">
-        <Link href="/admin/nota-fiscal/historico">
+        <Link prefetch={false} href="/admin/nota-fiscal/historico">
           <History className="size-4" />
           Histórico
         </Link>

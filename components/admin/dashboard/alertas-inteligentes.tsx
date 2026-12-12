@@ -54,7 +54,7 @@ export function AlertasInteligentes({ alertas }: { alertas: AlertaInteligente[] 
 
             return (
               <li key={alerta.id}>
-                {alerta.href ? <Link href={alerta.href}>{conteudo}</Link> : conteudo}
+                {alerta.href ? <Link prefetch={false} href={alerta.href}>{conteudo}</Link> : conteudo}
               </li>
             );
           })}
